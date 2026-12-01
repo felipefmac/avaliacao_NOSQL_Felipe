@@ -26,6 +26,24 @@ Base URL: `http://localhost:3000`
 - `GET /api/products?estoqueMax=10`
 - `GET /api/products?termo=notebook`
 - `GET /api/products?somenteComDescricao=true`
+- `GET /api/products?precoMaiorQue=1000`
+- `GET /api/products?disponivel=true&precoMin=50&precoMax=250`
+- `GET /api/products?disponivel=false`
+- `GET /api/products?categoriaId=<id>&tag=usb`
+
+| Parâmetro | Operador | Observação |
+|---|---|---|
+| `ativo`, `categoriaId`, `tag` | igualdade | booleano / ObjectId válido / texto |
+| `precoMaiorQue` | `$gt` | número ≥ 0 |
+| `estoqueMax` | `$lte` | número ≥ 0 |
+| `precoMin` / `precoMax` | `$gte` / `$lte` | precoMin ≤ precoMax |
+| `termo` | `$regex` + `i` | escapado, 1–50 caracteres |
+| `disponivel` | `$and` / `$or` | true: ativo e estoque > 0; false: inativo ou estoque ≤ 0 |
+| `somenteComDescricao` | `$exists` | true/false |
+| `page` / `limit` | skip/limit | padrão 1/10; limit máximo 50; ordenação `createdAt desc, _id desc` |
+
+Qualquer outro parâmetro (ou valor em formato de objeto, ex.: `?preco[$gt]=0`) retorna `400`.
+Resposta: `{ items, page, limit, total, totalPages }`.
 
 ## Consultar por ID
 `GET /api/products/:id`
